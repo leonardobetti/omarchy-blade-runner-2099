@@ -11,7 +11,7 @@ Permission is granted to use the palette under the terms of the MIT licence. The
 
 ## Wallpapers
 
-Five cyberpunk wallpapers, SFW, original artwork. Three provided by Leo, two from wallhaven.cc.
+Five cyberpunk wallpapers, SFW. Four original artwork, one private-use film still. Three provided by Leo, two from wallhaven.cc.
 
 ### 01-hologram.jpg
 

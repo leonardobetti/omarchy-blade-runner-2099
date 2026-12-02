@@ -62,8 +62,9 @@ Omarchy automatically generates these configs from colors.toml:
 
 ## What We Generate
 
-This theme includes a generator for apps Omarchy does not cover:
+This theme includes a generator for apps Omarchy does not cover and for shell.lock.toml:
 
+- **shell.lock.toml**: Quickshell lock and shell colours (derived from colors.toml)
 - **bottom.toml**: bottom/btm system monitor theme
 - **zed.json**: Zed editor theme
 

@@ -38,9 +38,14 @@ echo
 # Check 2: Generator idempotence
 echo "2. Checking generator idempotence..."
 python3 generate.py > /dev/null
+cp shell.lock.toml /tmp/shell.lock.toml.first
 cp bottom.toml /tmp/bottom.toml.first
 cp zed.json /tmp/zed.json.first
 python3 generate.py > /dev/null
+if ! diff -q shell.lock.toml /tmp/shell.lock.toml.first > /dev/null 2>&1; then
+    echo "✗ Generator not idempotent for shell.lock.toml"
+    exit 1
+fi
 if ! diff -q bottom.toml /tmp/bottom.toml.first > /dev/null 2>&1; then
     echo "✗ Generator not idempotent for bottom.toml"
     exit 1
@@ -49,7 +54,7 @@ if ! diff -q zed.json /tmp/zed.json.first > /dev/null 2>&1; then
     echo "✗ Generator not idempotent for zed.json"
     exit 1
 fi
-rm /tmp/bottom.toml.first /tmp/zed.json.first
+rm /tmp/shell.lock.toml.first /tmp/bottom.toml.first /tmp/zed.json.first
 echo "✓ Generator is idempotent"
 echo
 
@@ -181,6 +186,27 @@ if ! grep -q "MIT" CREDITS.md; then
 fi
 
 echo "✓ README.md and CREDITS.md present and complete"
+echo
+
+# Check 7: shell.lock.toml structure
+echo "7. Checking shell.lock.toml..."
+python3 << 'EOF'
+import tomllib
+import sys
+
+# Load our shell.lock.toml
+with open('shell.lock.toml', 'rb') as f:
+    shell_lock = tomllib.load(f)
+
+# Expected keys from tokyo-night
+required_keys = ['text', 'placeholder', 'text-error', 'border', 'border-active', 'border-error']
+missing = [k for k in required_keys if k not in shell_lock]
+if missing:
+    print(f'✗ shell.lock.toml missing keys: {missing}')
+    sys.exit(1)
+
+print('✓ shell.lock.toml has all required keys from tokyo-night')
+EOF
 echo
 
 if [ $SKIPPED -eq 0 ]; then

@@ -276,12 +276,28 @@ def generate_zed_theme(colors):
         json.dump(theme, f, indent=2)
 
 
+def generate_shell_lock(colors):
+    """Generate shell.lock.toml with Quickshell lock/shell colours"""
+    # Based on tokyo-night's shell.lock.toml structure
+    # Uses foreground for all fields (like tokyo-night uses #a9b1d6 for all)
+    config = f"""text             = "{colors['foreground']}"
+placeholder      = "{colors['foreground']}"
+text-error       = "{colors['foreground']}"
+border           = "{colors['foreground']}"
+border-active    = "{colors['foreground']}"
+border-error     = "{colors['foreground']}"
+"""
+    with open("shell.lock.toml", "w") as f:
+        f.write(config)
+
+
 def main():
     """Main generator function"""
     colors = load_colors()
+    generate_shell_lock(colors)
     generate_bottom_config(colors)
     generate_zed_theme(colors)
-    print("Generated bottom.toml and zed.json")
+    print("Generated shell.lock.toml, bottom.toml and zed.json")
 
 
 if __name__ == "__main__":
