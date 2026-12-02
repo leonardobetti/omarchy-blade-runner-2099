@@ -1,0 +1,34 @@
+mode = "dark"
+
+# Blade Runner 2099 palette from blade-runner.nvim
+# Source: https://github.com/alibi85/blade-runner.nvim
+
+accent = "#72E7CC"
+selection = "#16335B"
+muted = "#8090A0"
+
+background = "#141A28"
+dark_background = "#101520"
+darker_background = "#101520"
+lighter_background = "#1A2233"
+
+foreground = "#E8EEF5"
+dark_foreground = "#606870"
+light_foreground = "#E8EEF5"
+bright_foreground = "#FFFFFF"
+
+red = "#F2245C"
+yellow = "#F0B040"
+orange = "#FF876D"
+green = "#34BA9A"
+cyan = "#20C8D0"
+blue = "#3878D0"
+magenta = "#FF2870"
+brown = "#FF876D"
+
+bright_red = "#FF6488"
+bright_yellow = "#F8D080"
+bright_green = "#72E7CC"
+bright_cyan = "#8CE6F5"
+bright_blue = "#80A8D0"
+bright_magenta = "#FF88B4"

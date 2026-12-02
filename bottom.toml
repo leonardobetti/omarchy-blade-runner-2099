@@ -1,0 +1,50 @@
+# Blade Runner 2099 theme for bottom
+# Generated from colors.toml
+
+[styles]
+# Borders
+border_color = "#8090A0"
+
+# Text
+text_color = "#E8EEF5"
+selected_text_color = "#141A28"
+table_header_color = "#8CE6F5"
+widget_title_color = "#72E7CC"
+graph_color = "#72E7CC"
+
+# Backgrounds
+selected_bg_color = "#8CE6F5"
+widget_bg_color = "#141A28"
+
+# CPU
+cpu_core_colors = [
+    "#8CE6F5",
+    "#FF88B4",
+    "#72E7CC",
+    "#F8D080",
+    "#72E7CC",
+    "#FF2870",
+    "#20C8D0",
+    "#3878D0"
+]
+
+# Specific widget colors
+all_cpu_color = "#8CE6F5"
+avg_cpu_color = "#72E7CC"
+ram_color = "#72E7CC"
+swap_color = "#FF2870"
+arc_color = "#80A8D0"
+gpu_core_colors = [
+    "#FF88B4",
+    "#8CE6F5",
+    "#72E7CC"
+]
+rx_color = "#72E7CC"
+tx_color = "#FF88B4"
+read_color = "#20C8D0"
+write_color = "#FF2870"
+
+# Highlighting
+high_battery_color = "#72E7CC"
+medium_battery_color = "#F8D080"
+low_battery_color = "#F2245C"
