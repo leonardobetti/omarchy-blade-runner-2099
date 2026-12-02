@@ -15,14 +15,15 @@ Five cyberpunk wallpapers, SFW, original artwork. Three provided by Leo, two fro
 
 ### 01-hologram.jpg
 
-**Provided by Leo**
+**Provided by Leo** (FILM STILL)
 
 - Resolution: 2864x1200
-- Description: Hologram scene
+- Description: Hologram scene from Blade Runner 2049
 - SHA256: 2169d8cd2345a0399cf5eb3ee642518c78ceb6cbecd3d24afb0b8900b5d126c1
 - Size: 332 KiB
+- **Source:** Film still from Blade Runner 2049 (Warner Bros.)
 
-Owner-provided. Resolution below minimum (1440 height) accepted by owner's choice for this image.
+Owner-provided. Resolution below minimum (1440 height) accepted by owner's choice for this image. **This is a film still, included for private use only. Must be removed before this repository is made public.**
 
 ### 02-rainy-street.jpg
 
@@ -75,4 +76,8 @@ Perfect palette match (teal/pink/cyan).
 
 ## Theme Configuration
 
-The theme configuration files (colours.toml, generate.py, documentation) are released to the public domain under CC0 1.0 Universal.
+The theme configuration files and scripts (colors.toml, generate.py, neovim.lua, keyboard.rgb, vscode.json, bottom.toml, zed.json, scripts/) are released to the public domain under CC0 1.0 Universal.
+
+**The backgrounds/ directory is NOT covered by CC0.** Wallpapers belong to their respective creators and are listed above with attributions.
+
+**IMPORTANT:** 01-hologram.jpg is a film still from Blade Runner 2049. It is included for private use only. This file MUST be removed before this repository is ever made public. The other wallpapers are user-uploaded content from wallhaven.cc (SFW, original artwork).

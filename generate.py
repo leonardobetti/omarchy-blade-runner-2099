@@ -75,6 +75,7 @@ low_battery_color = "{colors['red']}"
 def generate_zed_theme(colors):
     """Generate zed.json with Blade Runner colors"""
     theme = {
+        "$schema": "https://zed.dev/schema/themes/v0.2.0.json",
         "name": "Blade Runner 2099",
         "author": "Leonardo Betti",
         "themes": [

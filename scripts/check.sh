@@ -57,10 +57,12 @@ echo
 echo "3. Validating generated configs..."
 
 # Validate zed.json against schema
+SKIPPED=0
 python3 << 'EOF'
 import json
 import jsonschema
 import urllib.request
+import sys
 
 with open('zed.json') as f:
     theme = json.load(f)
@@ -75,11 +77,15 @@ try:
     jsonschema.validate(theme, schema)
     print('✓ zed.json valid against schema')
 except urllib.error.URLError:
-    print('⚠ Could not fetch Zed schema (network), skipping validation')
+    print('SKIPPED: zed.json validation (could not fetch schema)')
+    sys.exit(2)
 except jsonschema.ValidationError as e:
     print(f'✗ zed.json validation error: {e.message}')
-    exit(1)
+    sys.exit(1)
 EOF
+if [ $? -eq 2 ]; then
+    SKIPPED=$((SKIPPED + 1))
+fi
 
 # Check bottom.toml loads (btm not installed, so just check it's valid TOML)
 python3 -c "
@@ -167,4 +173,8 @@ fi
 echo "✓ README.md and CREDITS.md present and complete"
 echo
 
-echo "=== All checks passed ==="
+if [ $SKIPPED -eq 0 ]; then
+    echo "=== All checks passed ==="
+else
+    echo "=== Passed with $SKIPPED skipped ==="
+fi

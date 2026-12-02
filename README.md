@@ -4,7 +4,7 @@ A cyberpunk Omarchy theme inspired by Blade Runner aesthetics. Neon teal, pink, 
 
 ## Palette
 
-The theme palette comes from [blade-runner.nvim](https://github.com/alibi85/blade-runner.nvim) by Jonah Purinton. The colours.toml file is the single source of truth for all configs.
+The theme palette comes from [blade-runner.nvim](https://github.com/alibi85/blade-runner.nvim) by Jonah Purinton. The colors.toml file is the single source of truth for all configs.
 
 Accent colours: teal (#72E7CC), pink (#FF2870), coral (#FF876D), amber (#F0B040). Dark backgrounds with high-contrast neon syntax highlighting.
 
@@ -43,7 +43,7 @@ return {
 
 ## What Omarchy Generates
 
-Omarchy automatically generates these configs from colours.toml:
+Omarchy automatically generates these configs from colors.toml:
 - Terminal emulators (foot, alacritty, ghostty, kitty)
 - btop
 - Chromium
@@ -64,10 +64,10 @@ Omarchy automatically generates these configs from colours.toml:
 
 This theme includes a generator for apps Omarchy does not cover:
 
-- **bottom.toml** — bottom/btm system monitor theme
-- **zed.json** — Zed editor theme
+- **bottom.toml**: bottom/btm system monitor theme
+- **zed.json**: Zed editor theme
 
-To regenerate these after editing colours.toml:
+To regenerate these after editing colors.toml:
 
 ```bash
 cd ~/.config/omarchy/themes/blade-runner-2099
@@ -78,7 +78,7 @@ The generator is idempotent. Running it twice produces no diff.
 
 ## Wallpapers
 
-Five cyberpunk wallpapers (3840x2160) are included. Switch backgrounds with `Super + Ctrl + W`.
+Five cyberpunk wallpapers are included (four at 3840x2160, one at 2864x1200). Switch backgrounds with `Super + Ctrl + W`.
 
 ## Verification
 
@@ -90,7 +90,7 @@ bash scripts/check.sh
 ```
 
 The check script validates:
-- colours.toml parses correctly
+- colors.toml parses correctly
 - Generator is idempotent
 - Generated configs validate (zed.json against schema)
 - Wallpapers meet resolution requirements
@@ -98,4 +98,8 @@ The check script validates:
 
 ## Licence
 
-This theme configuration is released to the public domain (CC0). The blade-runner.nvim palette is MIT licensed. See CREDITS.md for wallpaper attributions.
+The theme configuration files and scripts (colors.toml, generate.py, neovim.lua, keyboard.rgb, vscode.json, bottom.toml, zed.json, scripts/) are released to the public domain under CC0 1.0 Universal.
+
+The backgrounds/ directory is NOT covered by CC0. Wallpapers belong to their respective creators. See CREDITS.md for complete attributions and licences.
+
+The blade-runner.nvim palette is MIT licensed (Copyright 2026 Jonah Purinton).
