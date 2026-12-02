@@ -58,6 +58,7 @@ echo "3. Validating generated configs..."
 
 # Validate zed.json against schema
 SKIPPED=0
+set +e  # Allow non-zero exit for skip detection
 python3 << 'EOF'
 import json
 import jsonschema
@@ -76,6 +77,7 @@ try:
     # Validate
     jsonschema.validate(theme, schema)
     print('✓ zed.json valid against schema')
+    sys.exit(0)
 except urllib.error.URLError:
     print('SKIPPED: zed.json validation (could not fetch schema)')
     sys.exit(2)
@@ -83,17 +85,25 @@ except jsonschema.ValidationError as e:
     print(f'✗ zed.json validation error: {e.message}')
     sys.exit(1)
 EOF
-if [ $? -eq 2 ]; then
+ZED_EXIT=$?
+set -e  # Re-enable exit on error
+if [ $ZED_EXIT -eq 2 ]; then
     SKIPPED=$((SKIPPED + 1))
+elif [ $ZED_EXIT -eq 1 ]; then
+    exit 1
 fi
 
 # Check bottom.toml loads (btm not installed, so just check it's valid TOML)
-python3 -c "
+if python3 -c "
 import tomllib
 with open('bottom.toml', 'rb') as f:
     tomllib.load(f)
 print('✓ bottom.toml parses (btm not installed, cannot validate loading)')
-"
+"; then
+    :
+else
+    exit 1
+fi
 echo
 
 # Check 4: Wallpaper dimensions
