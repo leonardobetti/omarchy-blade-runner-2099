@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
 Blade Runner 2099 Theme Generator
-Reads colors.toml and generates bottom.toml and zed.json
+Reads colors.toml and generates shell.lock.toml, bottom.toml and zed.json
 """
 
 import json
@@ -16,27 +16,26 @@ def load_colors():
 
 
 def generate_bottom_config(colors):
-    """Generate bottom.toml with Blade Runner colors"""
-    config = f"""# Blade Runner 2099 theme for bottom
+    """
+    Generate bottom.toml with Blade Runner colors.
+    Uses btm 0.15+ nested schema from https://bottom.pages.dev/stable/configuration/config-file/styling/
+    """
+    config = f"""# Blade Runner 2099 theme for bottom (btm 0.15+)
 # Generated from colors.toml
+# Schema: https://bottom.pages.dev/stable/configuration/config-file/styling/
 
-[styles]
-# Borders
-border_color = "{colors['muted']}"
+[styles.widgets]
+border_colour = "{colors['muted']}"
+selected_border_colour = "{colors['accent']}"
+widget_title = {{ colour = "{colors['accent']}" }}
+text = {{ colour = "{colors['foreground']}" }}
+selected_text = {{ colour = "{colors['background']}", bg_colour = "{colors['bright_cyan']}" }}
+disabled_text = {{ colour = "{colors['dark_foreground']}" }}
 
-# Text
-text_color = "{colors['foreground']}"
-selected_text_color = "{colors['background']}"
-table_header_color = "{colors['bright_cyan']}"
-widget_title_color = "{colors['accent']}"
-graph_color = "{colors['bright_green']}"
-
-# Backgrounds
-selected_bg_color = "{colors['bright_cyan']}"
-widget_bg_color = "{colors['background']}"
-
-# CPU
-cpu_core_colors = [
+[styles.cpu]
+all_entry_colour = "{colors['bright_cyan']}"
+avg_entry_colour = "{colors['accent']}"
+cpu_core_colours = [
     "{colors['bright_cyan']}",
     "{colors['bright_magenta']}",
     "{colors['accent']}",
@@ -47,26 +46,33 @@ cpu_core_colors = [
     "{colors['blue']}"
 ]
 
-# Specific widget colors
-all_cpu_color = "{colors['bright_cyan']}"
-avg_cpu_color = "{colors['accent']}"
-ram_color = "{colors['bright_green']}"
-swap_color = "{colors['magenta']}"
-arc_color = "{colors['bright_blue']}"
-gpu_core_colors = [
+[styles.memory]
+ram_colour = "{colors['bright_green']}"
+swap_colour = "{colors['magenta']}"
+arc_colour = "{colors['bright_blue']}"
+gpu_colours = [
     "{colors['bright_magenta']}",
     "{colors['bright_cyan']}",
     "{colors['accent']}"
 ]
-rx_color = "{colors['bright_green']}"
-tx_color = "{colors['bright_magenta']}"
-read_color = "{colors['cyan']}"
-write_color = "{colors['magenta']}"
 
-# Highlighting
-high_battery_color = "{colors['bright_green']}"
-medium_battery_color = "{colors['bright_yellow']}"
-low_battery_color = "{colors['red']}"
+[styles.network]
+rx_colour = "{colors['bright_green']}"
+tx_colour = "{colors['bright_magenta']}"
+rx_total_colour = "{colors['cyan']}"
+tx_total_colour = "{colors['magenta']}"
+
+[styles.battery]
+high_battery_colour = "{colors['bright_green']}"
+medium_battery_colour = "{colors['bright_yellow']}"
+low_battery_colour = "{colors['red']}"
+
+[styles.tables]
+headers = {{ colour = "{colors['bright_cyan']}" }}
+
+[styles.graphs]
+graph_colour = "{colors['foreground']}"
+legend_text = {{ colour = "{colors['foreground']}" }}
 """
     with open("bottom.toml", "w") as f:
         f.write(config)
@@ -145,7 +151,7 @@ def generate_zed_theme(colors):
                     "terminal.foreground": colors["foreground"],
                     "terminal.bright_foreground": colors["bright_foreground"],
                     "terminal.dim_foreground": colors["muted"],
-                    "terminal.ansi.black": "#3B4658",
+                    "terminal.ansi.black": colors["red"],  # Using ansi[0] equivalent
                     "terminal.ansi.red": colors["red"],
                     "terminal.ansi.green": colors["green"],
                     "terminal.ansi.yellow": colors["yellow"],
@@ -153,7 +159,7 @@ def generate_zed_theme(colors):
                     "terminal.ansi.magenta": colors["magenta"],
                     "terminal.ansi.cyan": colors["cyan"],
                     "terminal.ansi.white": colors["foreground"],
-                    "terminal.ansi.bright_black": "#606D80",
+                    "terminal.ansi.bright_black": colors["muted"],  # Using ansi[8] equivalent
                     "terminal.ansi.bright_red": colors["bright_red"],
                     "terminal.ansi.bright_green": colors["bright_green"],
                     "terminal.ansi.bright_yellow": colors["bright_yellow"],
@@ -274,6 +280,7 @@ def generate_zed_theme(colors):
     
     with open("zed.json", "w") as f:
         json.dump(theme, f, indent=2)
+        f.write("\n")  # Trailing newline
 
 
 def generate_shell_lock(colors):

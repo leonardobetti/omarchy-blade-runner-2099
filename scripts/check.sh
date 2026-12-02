@@ -98,16 +98,32 @@ elif [ $ZED_EXIT -eq 1 ]; then
     exit 1
 fi
 
-# Check bottom.toml loads (btm not installed, so just check it's valid TOML)
-if python3 -c "
+# Check bottom.toml loads
+if command -v btm >/dev/null 2>&1; then
+    # btm is installed, test actual config loading
+    # Exit code 124 from timeout means it ran (config loaded), which is success
+    set +e
+    timeout 0.5 btm -C bottom.toml >/dev/null 2>&1
+    BTM_EXIT=$?
+    set -e
+    if [ $BTM_EXIT -eq 124 ] || [ $BTM_EXIT -eq 0 ]; then
+        echo "✓ bottom.toml loads with btm $(btm --version | head -1)"
+    else
+        echo "✗ bottom.toml rejected by btm (exit $BTM_EXIT)"
+        exit 1
+    fi
+else
+    # btm not installed, just validate TOML structure
+    if python3 -c "
 import tomllib
 with open('bottom.toml', 'rb') as f:
     tomllib.load(f)
-print('✓ bottom.toml parses (btm not installed, cannot validate loading)')
+print('SKIPPED: bottom.toml loading (btm not installed, TOML structure valid)')
 "; then
-    :
-else
-    exit 1
+        SKIPPED=$((SKIPPED + 1))
+    else
+        exit 1
+    fi
 fi
 echo
 

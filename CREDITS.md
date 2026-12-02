@@ -11,7 +11,7 @@ Permission is granted to use the palette under the terms of the MIT licence. The
 
 ## Wallpapers
 
-Five cyberpunk wallpapers, SFW. Four original artwork, one private-use film still. Three provided by Leo, two from wallhaven.cc.
+Five cyberpunk wallpapers, SFW. Three provided by Leo (one film still, one matched to wallhaven fan art, one with no wallhaven source). Two from wallhaven (original digital art).
 
 ### 01-hologram.jpg
 
@@ -76,8 +76,8 @@ Perfect palette match (teal/pink/cyan).
 
 ## Theme Configuration
 
-The theme configuration files and scripts (colors.toml, generate.py, neovim.lua, keyboard.rgb, vscode.json, bottom.toml, zed.json, scripts/) are released to the public domain under CC0 1.0 Universal.
+The theme configuration files and scripts (colors.toml, generate.py, shell.lock.toml, neovim.lua, keyboard.rgb, bottom.toml, zed.json, scripts/) are released to the public domain under CC0 1.0 Universal.
 
 **The backgrounds/ directory is NOT covered by CC0.** Wallpapers belong to their respective creators and are listed above with attributions.
 
-**IMPORTANT:** 01-hologram.jpg is a film still from Blade Runner 2049. It is included for private use only. This file MUST be removed before this repository is ever made public. The other wallpapers are user-uploaded content from wallhaven.cc (SFW, original artwork).
+**IMPORTANT:** 01-hologram.jpg is a film still from Blade Runner 2049. It is included for private use only. This file MUST be removed before this repository is ever made public. 02-rainy-street.jpg is matched to wallhaven fan art (oxwj1l). 03-skyline.jpg has no wallhaven source. 04-neon-city.png and 05-cyberpunk-night.jpg are user-uploaded digital art from wallhaven.cc (SFW).

@@ -10,13 +10,13 @@ Accent colours: teal (#72E7CC), pink (#FF2870), coral (#FF876D), amber (#F0B040)
 
 ## Installation
 
-Install this theme with Omarchy:
+Install this theme with Omarchy (requires GitHub access already set up, for example gh auth or a credential helper, since the repo is private):
 
 ```bash
 omarchy theme install https://github.com/leonardobetti/omarchy-blade-runner-2099
 ```
 
-The installer keeps the colour palette and drops code-running files (neovim.lua, vscode.json) for security. If you want those customisations, clone the repo manually to `~/.config/omarchy/themes/blade-runner-2099`.
+The installer keeps the colour palette and drops code-running files (neovim.lua) for security. If you want those customisations, clone the repo manually to `~/.config/omarchy/themes/blade-runner-2099`.
 
 ## Neovim
 
@@ -99,7 +99,7 @@ The check script validates:
 
 ## Licence
 
-The theme configuration files and scripts (colors.toml, generate.py, neovim.lua, keyboard.rgb, vscode.json, bottom.toml, zed.json, scripts/) are released to the public domain under CC0 1.0 Universal.
+The theme configuration files and scripts (colors.toml, generate.py, shell.lock.toml, neovim.lua, keyboard.rgb, bottom.toml, zed.json, scripts/) are released to the public domain under CC0 1.0 Universal.
 
 The backgrounds/ directory is NOT covered by CC0. Wallpapers belong to their respective creators. See CREDITS.md for complete attributions and licences.
 
