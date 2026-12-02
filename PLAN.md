@@ -91,7 +91,7 @@ The blade-runner palette maps to Omarchy theme fields:
 - `cyan = ansi[6] (#20C8D0)`
 - `blue = ansi[4] (#3878D0)`
 - `magenta = ansi[5] (#FF2870)`
-- `brown = border (#303840)` (no brown in source, using border)
+- `brown = coral (#FF876D)` (no brown in source; coral is the closest warm tone)
 - `bright_red = ansi[9] (#FF6488)`
 - `bright_yellow = ansi[11] (#F8D080)`
 - `bright_green = ansi[10] (#72E7CC)`
@@ -152,13 +152,25 @@ Additional configs to generate manually (not covered by Omarchy):
 
 ## Generator Design
 
+### What Omarchy Actually Generates
+
+Investigation of tokyo-night theme (quattro branch) confirms it ships only: `colors.toml`, `keyboard.rgb`, `neovim.lua`, `preview.png`, `shell.lock.toml`, `vscode.json`. No terminal configs. The manual states Omarchy generates configs from `colors.toml` for: terminals (Foot, Alacritty, Ghostty, Kitty), btop, Chromium, Hyprland, Neovim (if no custom neovim.lua), Helix, VSCode (if no custom vscode.json), Obsidian, Qt apps, keyboard backlight, input method, screen-share picker, app icons, AI tools, and Omarchy shell.
+
+### What We Generate
+
+Since Omarchy generates terminal configs (kitty, ghostty, foot, alacritty) automatically, we do not ship them. We generate only:
+- `bottom.toml` (bottom/btm is not in Omarchy's generation list)
+- `zed.json` (Zed editor is not in Omarchy's generation list)
+
+Minimal generator: two configs only. Everything else is Omarchy-generated or optional customisation (neovim.lua, vscode.json, keyboard.rgb).
+
 ### Approach
 
-Build a single generator script that reads `colors.toml` and produces all configs that Omarchy does not generate automatically. Omarchy handles most apps. The generator fills gaps for apps explicitly requested (kitty, zed, ghostty, foot, bottom).
+Build a single generator script that reads `colors.toml` and produces bottom and Zed configs. Less code wins.
 
 ### Language
 
-Python 3. It parses TOML, writes multiple config formats (TOML, JSON, INI), and runs with no dependencies beyond the standard library (or just `toml` if needed).
+Python 3.11+ with built-in `tomllib`. No external dependencies.
 
 ### Input
 
@@ -166,13 +178,9 @@ The generator reads `colors.toml` from the theme directory.
 
 ### Outputs
 
-The generator writes these files in the theme directory:
-- `kitty.conf` (Kitty terminal theme)
-- `ghostty.conf` (Ghostty terminal theme)
-- `bottom.toml` (bottom/btm theme)
-- `zed.json` (Zed editor theme, if schema available)
-
-Foot and alacritty are covered by Omarchy. The generator does not regenerate what Omarchy already handles.
+The generator writes:
+- `bottom.toml` (bottom/btm theme, documented at https://bottom.pages.dev)
+- `zed.json` (Zed theme, schema at https://zed.dev/schema/themes/v0.2.0.json)
 
 ### How to Rerun
 
@@ -211,12 +219,12 @@ Five wallpapers from wallhaven.cc, all SFW, original artwork, cyberpunk mood mat
    - License: Not specified (SFW, General category, PNG)
    - Notes: Abstract megastructure, intricate, dark blue with neon
 
-4. **dgj3qj** - Vaporwave synthwave retrowave road grid
-   - URL: https://wallhaven.cc/w/dgj3qj
+4. **vmjemm** - Neon cyberpunk artwork with pink, turquoise, cyan
+   - URL: https://wallhaven.cc/w/vmjemm
    - Resolution: 3840x2160
-   - Uploader: MasterZii (6 years ago)
-   - License: Not specified (SFW, General category)
-   - Notes: Iconic retrowave style, neon grid, mountains, galaxy
+   - Uploader: AntiStar (9 years ago)
+   - License: Not specified (SFW, General category, PNG)
+   - Notes: Perfect palette match (teal/pink/cyan), dark digital art
 
 5. **oxwj1l** - Rainy cyberpunk cityscape with umbrella and neon
    - URL: https://wallhaven.cc/w/oxwj1l
@@ -225,7 +233,7 @@ Five wallpapers from wallhaven.cc, all SFW, original artwork, cyberpunk mood mat
    - License: Not specified (SFW, General category)
    - Notes: Moody rain scene, neon lights, urban night
 
-All are 3840x2160 (4K UHD), SFW, General category. None show recognizable characters or film stills. They are fan art, concept art, digital art, or AI art.
+All are 3840x2160 (4K UHD), SFW, General category. Verified: wylz2p is tagged "Blade Runner" but shows original fan art of a futuristic cityscape (not a spinner or film shot). vmjemm replaced dgj3qj (retrowave purple grid was off-palette). None show recognizable characters or film stills.
 
 ## Verification Plan
 
@@ -233,9 +241,9 @@ Each unit has a check that proves it works on real artifacts.
 
 ### Unit 1: Palette Source (colors.toml)
 
-**Check:** Parse colors.toml with a TOML parser. Verify all required fields exist. Confirm hex colors match the blade-runner.nvim palette.
+**Check:** Parse colors.toml with Python 3.11+ tomllib. Verify all required fields exist. Confirm hex colors match the blade-runner.nvim palette.
 
-**How:** `python -c "import toml; toml.load('colors.toml')"` exits zero if parseable. Script validates required keys and hex format.
+**How:** `python3 -c "import tomllib; tomllib.load(open('colors.toml', 'rb'))"` exits zero if parseable. Script validates required keys and hex format.
 
 ### Unit 2: Generator Idempotence
 
@@ -252,19 +260,19 @@ Exit code 0 means idempotent.
 
 ### Unit 3: Generated Configs Parse
 
-**Check:** Each generated config loads with the app's own checker.
+**Check:** Each generated config validates with its checker.
 
 **How:**
-- Kitty: `kitty --config=kitty.conf --debug-config 2>&1 | grep -i error` returns empty
-- Ghostty: `ghostty validate ghostty.conf` (if validator exists) or manual load test
-- Bottom: `btm --config bottom.toml --help` (config loads without error)
-- Zed: JSON schema validation if available, else manual load test
+- Bottom: `btm -C bottom.toml` (if btm installed) or skip with note
+- Zed: validate zed.json against https://zed.dev/schema/themes/v0.2.0.json with jsonschema
 
-### Unit 4: Terminal ANSI Colors Match
+Terminal configs (kitty, ghostty, foot, alacritty) are Omarchy-generated, not shipped by theme.
 
-**Check:** Rendered ANSI 0-15 in generated terminal configs match blade-runner.nvim ansi[0] through ansi[15].
+### Unit 4: ANSI Colors in colors.toml
 
-**How:** Script extracts color definitions from each terminal config. Compare extracted hex values to blade-runner ansi array. All 16 must match exactly.
+**Check:** colors.toml defines ANSI 0-15 matching blade-runner.nvim ansi array.
+
+**How:** Script reads colors.toml and validates that red, yellow, green, cyan, blue, magenta, plus bright variants match blade-runner ansi[0-15]. Omarchy generates terminal configs from these values.
 
 ### Unit 5: Neovim Plugin Reference
 
@@ -286,35 +294,38 @@ done
 
 Each output must be at least 2560x1440.
 
-### Unit 7: Preview Screenshot
+### Unit 7: Preview Composite
 
 **Check:** preview.png exists and is a valid image >= 1024x768.
 
-**How:** File exists and dimension check passes.
+**How:** Generate a palette swatch and wallpaper composite programmatically (no faked desktop screenshot). Script creates the image. Dimension check passes.
 
 ### Unit 8: Documentation Complete
 
-**Check:** README.md describes theme, usage, and palette source. CREDITS.md lists all wallpaper attributions with URLs and uploaders.
+**Check:** README.md describes theme (plain British English, no em dashes, no hype). CREDITS.md lists all wallpaper attributions (URL, uploader, resolution, tags, licence) and blade-runner.nvim (MIT licence).
 
-**How:** File existence checks. Manual review confirms content is complete.
+**How:** File existence checks. All checks run via `scripts/check.sh`.
 
 ## Open Questions and Risks
 
 ### Open Questions
 
-1. **Tycho theme reference:** The owner mentioned Tycho as an example custom theme. It is not in the public omacom/omarchy repo (searched with grep, not found). Should we look elsewhere, or is it a private example? This does not block progress since we have tokyo-night and other themes as references.
+**Resolved:**
 
-2. **Generator scope:** Should the generator also create optional files like `hyprland.lua`, `btop.theme`, or only the gaps Omarchy does not cover? Current plan: generate only kitty, ghostty, bottom, and zed. Leave btop and hyprland to Omarchy unless custom styling is needed.
+1. Terminal configs: Omarchy generates kitty, ghostty, foot, alacritty from colors.toml. Theme does not ship them. Confirmed by tokyo-night structure.
+2. Zed schema: Available at https://zed.dev/schema/themes/v0.2.0.json. Ship zed.json and validate.
+3. Bottom config: Documented at https://bottom.pages.dev. Ship bottom.toml and validate with `btm -C` if available.
+4. Brown colour: Use coral (#FF876D) as the closest warm tone from palette.
+5. Wallpapers: Replaced dgj3qj (off-palette) with vmjemm (perfect teal/pink/cyan match). Verified wylz2p is original fan art.
+6. Preview: Generate palette swatch composite programmatically, not a faked desktop screenshot.
+7. Credits: Include blade-runner.nvim MIT licence.
+8. Checks: All in scripts/check.sh using tomllib, jsonschema, real commands.
 
-3. **Zed theme format:** Zed editor theme format is not documented in the references studied. Need to find Zed theme schema or example. If unavailable, may defer zed.json to phase 2 or omit.
+**Still open:**
 
-4. **Foot config location:** Omarchy generates foot configs. Should we still ship a foot.ini in the theme, or rely entirely on Omarchy generation? Current plan: rely on Omarchy for foot, do not generate manually.
-
-5. **Chromium theme number:** Some themes have `chromium.theme` with just a number (e.g. `9`, `11`). What do these numbers mean? Are they Chrome theme IDs? If needed, what number should blade-runner use? May defer to phase 2 if not critical.
-
-6. **Keyboard RGB format:** The `keyboard.rgb` file in some themes (e.g. tokyo-night has `#7aa2f7`, gruvbox has `#d79921`). This is a single hex color. Should blade-runner have one? Which color? Likely `teal (#72E7CC)` as the accent, or `cursor (#FF2870)` for the neon pink vibe. Current plan: use cursor color for distinctive blade-runner look.
-
-7. **Hardware file:** The anduril-bluechip theme has a `hardware` file with content `thinkpad-p1-g7`. Is this for hardware-specific overrides? Not seen in other themes. Current plan: omit unless needed.
+1. Chromium theme number: Some themes have `chromium.theme` with a number. Not critical. Omitted.
+2. Hardware file: anduril-bluechip has one. Not needed for blade-runner.
+3. shell.lock.toml: tokyo-night has one. Purpose unknown. Omitted unless needed.
 
 ### Risks
 
