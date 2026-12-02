@@ -69,7 +69,7 @@
         "terminal.foreground": "#E8EEF5",
         "terminal.bright_foreground": "#FFFFFF",
         "terminal.dim_foreground": "#8090A0",
-        "terminal.ansi.black": "#F2245C",
+        "terminal.ansi.black": "#141A28",
         "terminal.ansi.red": "#F2245C",
         "terminal.ansi.green": "#34BA9A",
         "terminal.ansi.yellow": "#F0B040",

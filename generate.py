@@ -151,7 +151,7 @@ def generate_zed_theme(colors):
                     "terminal.foreground": colors["foreground"],
                     "terminal.bright_foreground": colors["bright_foreground"],
                     "terminal.dim_foreground": colors["muted"],
-                    "terminal.ansi.black": colors["red"],  # Using ansi[0] equivalent
+                    "terminal.ansi.black": colors["background"],  # Omarchy uses color0 = background
                     "terminal.ansi.red": colors["red"],
                     "terminal.ansi.green": colors["green"],
                     "terminal.ansi.yellow": colors["yellow"],

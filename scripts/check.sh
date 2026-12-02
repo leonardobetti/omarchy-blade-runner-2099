@@ -102,14 +102,18 @@ fi
 if command -v btm >/dev/null 2>&1; then
     # btm is installed, test actual config loading
     # Exit code 124 from timeout means it ran (config loaded), which is success
+    # Exit code 1 with "No such device or address" means config loaded but no terminal access
     set +e
-    timeout 0.5 btm -C bottom.toml >/dev/null 2>&1
+    BTM_STDERR=$(timeout 2s btm -C bottom.toml </dev/null 2>&1 >/dev/null)
     BTM_EXIT=$?
     set -e
     if [ $BTM_EXIT -eq 124 ] || [ $BTM_EXIT -eq 0 ]; then
         echo "✓ bottom.toml loads with btm $(btm --version | head -1)"
+    elif [ $BTM_EXIT -eq 1 ] && echo "$BTM_STDERR" | grep -q "No such device or address"; then
+        echo "✓ bottom.toml loads with btm $(btm --version | head -1)"
     else
         echo "✗ bottom.toml rejected by btm (exit $BTM_EXIT)"
+        echo "$BTM_STDERR"
         exit 1
     fi
 else
