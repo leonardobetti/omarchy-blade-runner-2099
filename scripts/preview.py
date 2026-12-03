@@ -31,7 +31,7 @@ def create_preview():
     
     # Load one wallpaper as background (resized)
     try:
-        wallpaper = Image.open('backgrounds/04-neon-city.png')
+        wallpaper = Image.open('backgrounds/01-rainy-city.jpg')
         wallpaper = wallpaper.resize((width, height))
         # Darken it
         img = Image.blend(img, wallpaper, 0.3)

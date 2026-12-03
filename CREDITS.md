@@ -11,9 +11,20 @@ Permission is granted to use the palette under the terms of the MIT licence. The
 
 ## Wallpapers
 
-Three cyberpunk wallpapers, SFW. Two provided by Leo (one aerial megacity artwork and one skyline). One from wallhaven (original digital art).
+Two cyberpunk wallpapers, SFW. Both provided by Leo (one rainy cyberpunk city scene and one aerial megacity artwork).
 
-### 01-megacity-aerial.png
+### 01-rainy-city.jpg
+
+**Provided by Leo** (default)
+
+- Resolution: 3168x1344
+- Description: Rainy cyberpunk neighborhood overlooking a dark futuristic city skyline with flying cars and amber lights
+- SHA256: af8814827519db96c5c7f3a71937550063a6b4769a8228cc8caee2f7ae662bb9
+- Size: 2.5 MiB
+
+Owner-provided. Ultrawide resolution (1344 height) accepted by owner's choice.
+
+### 02-megacity-aerial.png
 
 **Provided by Leo**
 
@@ -24,34 +35,10 @@ Three cyberpunk wallpapers, SFW. Two provided by Leo (one aerial megacity artwor
 
 Owner-provided.
 
-### 03-skyline.jpg
-
-**Provided by Leo**
-
-- Resolution: 3840x2160
-- Description: Green and red skyline
-- SHA256: 87e2927570fb04a344401c61dbfb29ab96ce7f50bfbec14640c367bad22e91e3
-- Size: 7.7 MiB
-
-Owner-provided.
-
-### 04-neon-city.png
-
-**Wallhaven**
-
-- URL: https://wallhaven.cc/w/vmjemm
-- Uploader: AntiStar (9 years ago)
-- Resolution: 3840x2160
-- Tags: neon, cyberpunk, artwork, dark, digital art, pink, turquoise, cyan
-- Size: 14.3 MiB (PNG)
-- Licence: Not specified (user-uploaded content, SFW)
-
-Perfect palette match (teal/pink/cyan).
-
 ## Theme Configuration
 
 The theme configuration files and scripts (colors.toml, generate.py, shell.lock.toml, neovim.lua, keyboard.rgb, bottom.toml, zed.json, scripts/) are released to the public domain under CC0 1.0 Universal.
 
 **The backgrounds/ directory is NOT covered by CC0.** Wallpapers belong to their respective creators and are listed above with attributions.
 
-**Note:** 01-megacity-aerial.png and 03-skyline.jpg are owner-provided. 04-neon-city.png is user-uploaded digital art from wallhaven.cc (SFW).
+**Note:** Both `01-rainy-city.jpg` and `02-megacity-aerial.png` are owner-provided.
