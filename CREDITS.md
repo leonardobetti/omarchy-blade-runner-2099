@@ -11,7 +11,7 @@ Permission is granted to use the palette under the terms of the MIT licence. The
 
 ## Wallpapers
 
-Four cyberpunk wallpapers, SFW. Three provided by Leo (one aerial megacity artwork, one matched to wallhaven fan art, one skyline). One from wallhaven (original digital art).
+Three cyberpunk wallpapers, SFW. Two provided by Leo (one aerial megacity artwork and one skyline). One from wallhaven (original digital art).
 
 ### 01-megacity-aerial.png
 
@@ -23,20 +23,6 @@ Four cyberpunk wallpapers, SFW. Three provided by Leo (one aerial megacity artwo
 - Size: 13.3 MiB
 
 Owner-provided.
-
-### 02-rainy-street.jpg
-
-**Provided by Leo** (matched to wallhaven for higher resolution)
-
-- Original: 1600x880 (provided by Leo)
-- Used: 3840x2160 (wallhaven.cc version)
-- URL: https://wallhaven.cc/w/oxwj1l
-- Uploader: arg81 (7 years ago)
-- Tags: futuristic city, futuristic, science fiction, digital art, concept art, artwork, fantasy art, fan art, CGI, cyberpunk, cyber, city, cityscape, urban, night, rain, dark, umbrella, neon
-- Size: 8.7 MiB
-- Licence: Not specified (user-uploaded content, SFW)
-
-Leo's provided image (1600x880) matched this wallhaven image. Used the higher resolution wallhaven version instead.
 
 ### 03-skyline.jpg
 
@@ -68,4 +54,4 @@ The theme configuration files and scripts (colors.toml, generate.py, shell.lock.
 
 **The backgrounds/ directory is NOT covered by CC0.** Wallpapers belong to their respective creators and are listed above with attributions.
 
-**Note:** 01-megacity-aerial.png and 03-skyline.jpg are owner-provided. 02-rainy-street.jpg is matched to wallhaven fan art (oxwj1l). 04-neon-city.png is user-uploaded digital art from wallhaven.cc (SFW).
+**Note:** 01-megacity-aerial.png and 03-skyline.jpg are owner-provided. 04-neon-city.png is user-uploaded digital art from wallhaven.cc (SFW).

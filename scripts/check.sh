@@ -144,7 +144,6 @@ import sys
 
 files = {
     "backgrounds/01-megacity-aerial.png": (2560, 1440, False),
-    "backgrounds/02-rainy-street.jpg": (2560, 1440, False),
     "backgrounds/03-skyline.jpg": (2560, 1440, False),
     "backgrounds/04-neon-city.png": (2560, 1440, False),
 }
