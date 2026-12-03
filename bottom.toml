@@ -1,0 +1,53 @@
+# Blade Runner 2099 theme for bottom (btm 0.15+)
+# Generated from colors.toml
+# Schema: https://bottom.pages.dev/stable/configuration/config-file/styling/
+
+[styles.widgets]
+border_colour = "#8090A0"
+selected_border_colour = "#72E7CC"
+widget_title = { colour = "#72E7CC" }
+text = { colour = "#E8EEF5" }
+selected_text = { colour = "#141A28", bg_colour = "#8CE6F5" }
+disabled_text = { colour = "#606870" }
+
+[styles.cpu]
+all_entry_colour = "#8CE6F5"
+avg_entry_colour = "#72E7CC"
+cpu_core_colours = [
+    "#8CE6F5",
+    "#FF88B4",
+    "#72E7CC",
+    "#F8D080",
+    "#72E7CC",
+    "#FF2870",
+    "#20C8D0",
+    "#3878D0"
+]
+
+[styles.memory]
+ram_colour = "#72E7CC"
+swap_colour = "#FF2870"
+arc_colour = "#80A8D0"
+gpu_colours = [
+    "#FF88B4",
+    "#8CE6F5",
+    "#72E7CC"
+]
+
+[styles.network]
+rx_colour = "#72E7CC"
+tx_colour = "#FF88B4"
+rx_total_colour = "#20C8D0"
+tx_total_colour = "#FF2870"
+
+[styles.battery]
+high_battery_colour = "#72E7CC"
+medium_battery_colour = "#F8D080"
+low_battery_colour = "#F2245C"
+
+[styles.tables]
+headers = { colour = "#8CE6F5" }
+
+[styles.graphs]
+graph_colour = "#E8EEF5"
+legend_text = { colour = "#E8EEF5" }
