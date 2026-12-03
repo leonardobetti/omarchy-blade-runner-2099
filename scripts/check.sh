@@ -143,11 +143,10 @@ from PIL import Image
 import sys
 
 files = {
-    "backgrounds/01-hologram.jpg": (2560, 1440, True),  # Exception: owner-provided, 2864x1200 accepted
+    "backgrounds/01-megacity-aerial.png": (2560, 1440, False),
     "backgrounds/02-rainy-street.jpg": (2560, 1440, False),
     "backgrounds/03-skyline.jpg": (2560, 1440, False),
     "backgrounds/04-neon-city.png": (2560, 1440, False),
-    "backgrounds/05-cyberpunk-night.jpg": (2560, 1440, False),
 }
 
 failed = False

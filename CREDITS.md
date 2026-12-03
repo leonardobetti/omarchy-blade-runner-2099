@@ -11,19 +11,18 @@ Permission is granted to use the palette under the terms of the MIT licence. The
 
 ## Wallpapers
 
-Five cyberpunk wallpapers, SFW. Three provided by Leo (one film still, one matched to wallhaven fan art, one with no wallhaven source). Two from wallhaven (original digital art).
+Four cyberpunk wallpapers, SFW. Three provided by Leo (one aerial megacity artwork, one matched to wallhaven fan art, one skyline). One from wallhaven (original digital art).
 
-### 01-hologram.jpg
+### 01-megacity-aerial.png
 
-**Provided by Leo** (FILM STILL)
+**Provided by Leo**
 
-- Resolution: 2864x1200
-- Description: Hologram scene from Blade Runner 2049
-- SHA256: 2169d8cd2345a0399cf5eb3ee642518c78ceb6cbecd3d24afb0b8900b5d126c1
-- Size: 332 KiB
-- **Source:** Film still from Blade Runner 2049 (Warner Bros.)
+- Resolution: 5120x2880
+- Description: Aerial view of a cyberpunk megacity canyon with cyan light shafts and neon signage
+- SHA256: 0eae11ef23def0f78ca14ca39dc06822478b885cc9422c54cc230de8973bdca8
+- Size: 13.3 MiB
 
-Owner-provided. Resolution below minimum (1440 height) accepted by owner's choice for this image. **This is a film still, included for private use only. Must be removed before this repository is made public.**
+Owner-provided.
 
 ### 02-rainy-street.jpg
 
@@ -63,21 +62,10 @@ Owner-provided.
 
 Perfect palette match (teal/pink/cyan).
 
-### 05-cyberpunk-night.jpg
-
-**Wallhaven**
-
-- URL: https://wallhaven.cc/w/96pd3x
-- Uploader: AntiStar (6 years ago)
-- Resolution: 3840x2160
-- Tags: cyberpunk, neon, digital art, futuristic, artwork, night, city
-- Size: 4 MiB
-- Licence: Not specified (user-uploaded content, SFW)
-
 ## Theme Configuration
 
 The theme configuration files and scripts (colors.toml, generate.py, shell.lock.toml, neovim.lua, keyboard.rgb, bottom.toml, zed.json, scripts/) are released to the public domain under CC0 1.0 Universal.
 
 **The backgrounds/ directory is NOT covered by CC0.** Wallpapers belong to their respective creators and are listed above with attributions.
 
-**IMPORTANT:** 01-hologram.jpg is a film still from Blade Runner 2049. It is included for private use only. This file MUST be removed before this repository is ever made public. 02-rainy-street.jpg is matched to wallhaven fan art (oxwj1l). 03-skyline.jpg has no wallhaven source. 04-neon-city.png and 05-cyberpunk-night.jpg are user-uploaded digital art from wallhaven.cc (SFW).
+**Note:** 01-megacity-aerial.png and 03-skyline.jpg are owner-provided. 02-rainy-street.jpg is matched to wallhaven fan art (oxwj1l). 04-neon-city.png is user-uploaded digital art from wallhaven.cc (SFW).
