@@ -66,12 +66,17 @@ SKIPPED=0
 set +e  # Allow non-zero exit for skip detection
 python3 << 'EOF'
 import json
-import jsonschema
 import urllib.request
 import sys
 
 with open('zed.json') as f:
     theme = json.load(f)
+
+try:
+    import jsonschema
+except ImportError:
+    print('SKIPPED: zed.json schema validation (jsonschema not installed; JSON syntax valid)')
+    sys.exit(2)
 
 # Download schema
 schema_url = 'https://zed.dev/schema/themes/v0.2.0.json'
