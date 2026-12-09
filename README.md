@@ -32,7 +32,7 @@ This theme uses Omarchy's centralized `colors.toml` palette to automatically the
 ## Wallpapers
 
 ![01-rainy-city](backgrounds/01-rainy-city.jpg)
-![02-rain-alley](backgrounds/02-rain-alley.jpg)
+![02-rain-alley](backgrounds/02-rain-alley.png)
 ![03-megacity-aerial](backgrounds/03-megacity-aerial.png)
 
 ---

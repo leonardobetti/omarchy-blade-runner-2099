@@ -24,14 +24,14 @@ Three cyberpunk wallpapers, SFW. All provided by Leo (one rainy cyberpunk city s
 
 Owner-provided. Ultrawide resolution (1344 height) accepted by owner's choice.
 
-### 02-rain-alley.jpg
+### 02-rain-alley.png
 
 **Provided by Leo**
 
 - Resolution: 3061x1312
 - Description: Rainy cyberpunk back alley with a steaming noodle stall under pink neon signs, people with umbrellas, and flying cars overhead
-- SHA256: 655acd037d242bc51a1f4877acb6a491c56b8e57dd32c52c376df1c0579d0188
-- Size: 0.5 MiB
+- SHA256: aee462a2fe2699b9db15d8a79ff1f75ae465cce52898a00f1162d822b72e6e8b
+- Size: 5.3 MiB
 
 Owner-provided. Ultrawide resolution (1312 height) accepted by owner's choice.
 
@@ -52,4 +52,4 @@ The theme configuration files and scripts (colors.toml, generate.py, shell.lock.
 
 **The backgrounds/ directory is NOT covered by CC0.** Wallpapers belong to their respective creators and are listed above with attributions.
 
-**Note:** `01-rainy-city.jpg`, `02-rain-alley.jpg`, and `03-megacity-aerial.png` are owner-provided.
+**Note:** `01-rainy-city.jpg`, `02-rain-alley.png`, and `03-megacity-aerial.png` are owner-provided.
