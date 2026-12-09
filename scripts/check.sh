@@ -144,7 +144,8 @@ import sys
 
 files = {
     "backgrounds/01-rainy-city.jpg": (2560, 1440, True),  # Exception: owner-provided, 3168x1344 ultrawide accepted
-    "backgrounds/02-megacity-aerial.png": (2560, 1440, False),
+    "backgrounds/02-rain-alley.png": (2560, 1440, True),  # Exception: owner-provided, 3061x1312 ultrawide accepted
+    "backgrounds/03-megacity-aerial.png": (2560, 1440, False),
 }
 
 failed = False

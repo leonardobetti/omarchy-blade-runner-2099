@@ -10,7 +10,7 @@ Install directly using the Omarchy CLI:
 omarchy theme install https://github.com/leonardobetti/omarchy-blade-runner-2099
 ```
 
-Switch between the 2 included wallpapers with `Super + Ctrl + W`.
+Switch between the 3 included wallpapers with `Super + Ctrl + W`.
 
 > **Note:** `omarchy theme install` drops `.lua` files for security and generates a Neovim theme from `colors.toml`. To use the bundled `neovim.lua` (`alibi85/blade-runner.nvim`) directly, clone the repo manually into `~/.config/omarchy/themes/blade-runner-2099`.
 
@@ -32,7 +32,8 @@ This theme uses Omarchy's centralized `colors.toml` palette to automatically the
 ## Wallpapers
 
 ![01-rainy-city](backgrounds/01-rainy-city.jpg)
-![02-megacity-aerial](backgrounds/02-megacity-aerial.png)
+![02-rain-alley](backgrounds/02-rain-alley.png)
+![03-megacity-aerial](backgrounds/03-megacity-aerial.png)
 
 ---
 
