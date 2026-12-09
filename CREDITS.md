@@ -11,7 +11,7 @@ Permission is granted to use the palette under the terms of the MIT licence. The
 
 ## Wallpapers
 
-Two cyberpunk wallpapers, SFW. Both provided by Leo (one rainy cyberpunk city scene and one aerial megacity artwork).
+Three cyberpunk wallpapers, SFW. All provided by Leo (one rainy cyberpunk city scene, one rainy alley with a noodle stall, and one aerial megacity artwork).
 
 ### 01-rainy-city.jpg
 
@@ -24,7 +24,18 @@ Two cyberpunk wallpapers, SFW. Both provided by Leo (one rainy cyberpunk city sc
 
 Owner-provided. Ultrawide resolution (1344 height) accepted by owner's choice.
 
-### 02-megacity-aerial.png
+### 02-rain-alley.jpg
+
+**Provided by Leo**
+
+- Resolution: 3061x1312
+- Description: Rainy cyberpunk back alley with a steaming noodle stall under pink neon signs, people with umbrellas, and flying cars overhead
+- SHA256: 655acd037d242bc51a1f4877acb6a491c56b8e57dd32c52c376df1c0579d0188
+- Size: 0.5 MiB
+
+Owner-provided. Ultrawide resolution (1312 height) accepted by owner's choice.
+
+### 03-megacity-aerial.png
 
 **Provided by Leo**
 
@@ -41,4 +52,4 @@ The theme configuration files and scripts (colors.toml, generate.py, shell.lock.
 
 **The backgrounds/ directory is NOT covered by CC0.** Wallpapers belong to their respective creators and are listed above with attributions.
 
-**Note:** Both `01-rainy-city.jpg` and `02-megacity-aerial.png` are owner-provided.
+**Note:** `01-rainy-city.jpg`, `02-rain-alley.jpg`, and `03-megacity-aerial.png` are owner-provided.
